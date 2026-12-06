@@ -1,17 +1,32 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
-uniform sampler2D cobble_albedo : source_color, filter_linear_mipmap, repeat_enable;
-uniform sampler2D cobble_normal : hint_normal, filter_linear_mipmap, repeat_enable;
-uniform sampler2D cobble_roughness : filter_linear_mipmap, repeat_enable;
-uniform sampler2D cobble_ao : filter_linear_mipmap, repeat_enable;
-uniform sampler2D plaza_albedo : source_color, filter_linear_mipmap, repeat_enable;
+// Every sampler has an explicit black default: an unbound texture can NEVER
+// fall back to white (the v2 white-ground defect).
+uniform sampler2D plaza_albedo : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
 uniform sampler2D plaza_normal : hint_normal, filter_linear_mipmap, repeat_enable;
-uniform sampler2D plaza_roughness : filter_linear_mipmap, repeat_enable;
-uniform float tile_scale = 0.058;
-uniform float plaza_radius = 26.0;
-uniform float albedo_richness : hint_range(0.5, 1.5) = 0.65;
-uniform float color_saturation : hint_range(0.5, 2.0) = 1.25;
+uniform sampler2D plaza_roughness : hint_default_black, filter_linear_mipmap, repeat_enable;
+uniform sampler2D boulevard_albedo : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
+uniform sampler2D boulevard_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D boulevard_roughness : hint_default_black, filter_linear_mipmap, repeat_enable;
+uniform sampler2D cathedral_albedo : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
+uniform sampler2D cathedral_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D cathedral_roughness : hint_default_black, filter_linear_mipmap, repeat_enable;
+uniform sampler2D outskirts_albedo : source_color, hint_default_black, filter_linear_mipmap, repeat_enable;
+uniform sampler2D outskirts_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D outskirts_roughness : hint_default_black, filter_linear_mipmap, repeat_enable;
+
+uniform vec2 cathedral_center = vec2(0.0, -190.0);
+uniform float cathedral_radius = 50.0;
+uniform float plaza_radius = 30.0;
+uniform float outskirts_begin = 110.0;
+uniform float outskirts_end = 165.0;
+uniform float tile_scale_plaza = 0.25;
+uniform float tile_scale_boulevard = 0.28;
+uniform float tile_scale_cathedral = 0.16;
+uniform float tile_scale_outskirts = 0.12;
+uniform float albedo_ceiling = 0.62;
+uniform float ground_gain = 1.0;
 
 varying vec3 v_world;
 
@@ -29,63 +44,60 @@ float noise2(vec2 p) {
 	           mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
 }
 
-vec2 sto_uv(vec2 p, float rot, vec2 off) {
-	float c = cos(rot);
-	float s = sin(rot);
-	return vec2(p.x * c - p.y * s, p.x * s + p.y * c) + off;
+void vertex() {
+	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
 	vec2 p = v_world.xz;
 	float r = length(p);
-	float macro = noise2(p * 0.022);
+	// Large-scale UV warp breaks repetition without extra texture reads.
+	vec2 warp = vec2(noise2(p * 0.026), noise2(p * 0.026 + 7.3)) * 0.45;
+	vec2 q = p + warp;
 
-	// Stochastic anti-tiling: blended, rotated, offset world-space samples.
-	float rot = macro * 1.5708;
-	vec2 off = vec2(hash21(floor(p * 0.021)), hash21(floor(p * 0.021) + 7.3)) * 0.37;
-	vec2 uvA = sto_uv(p * tile_scale, rot, off);
-	vec2 uvB = sto_uv(p * tile_scale * 0.53 + 13.0, -rot, off * 0.5);
-	vec3 cobble = mix(texture(cobble_albedo, uvA).rgb, texture(cobble_albedo, uvB).rgb, 0.34);
-	vec3 nA = texture(cobble_normal, uvA).rgb;
-	vec3 nB = texture(cobble_normal, uvB).rgb;
-	vec3 n = normalize(nA * 0.72 + nB * 0.28);
-	float rough_tex = mix(texture(cobble_roughness, uvA).r, texture(cobble_roughness, uvB).r, 0.34);
-	float ao = texture(cobble_ao, uvA).r;
+	vec3 alb = texture(boulevard_albedo, q * tile_scale_boulevard).rgb;
+	vec3 nrm = texture(boulevard_normal, q * tile_scale_boulevard).rgb;
+	float rgh = texture(boulevard_roughness, q * tile_scale_boulevard).r;
 
-	// Grand sunlit plaza radial flagstone mosaic + carved border rings.
-	float plaza = 1.0 - smoothstep(plaza_radius - 4.0, plaza_radius + 2.0, r);
-	vec2 uvP = sto_uv(p * tile_scale * 0.31, 0.0, vec2(0.0));
-	cobble = mix(cobble, texture(plaza_albedo, uvP).rgb, plaza);
-	n = mix(n, texture(plaza_normal, uvP).rgb, plaza);
-	rough_tex = mix(rough_tex, texture(plaza_roughness, uvP).r, plaza);
+	float w_cath = 1.0 - smoothstep(cathedral_radius - 8.0, cathedral_radius + 4.0, length(p - cathedral_center));
+	alb = mix(alb, texture(cathedral_albedo, q * tile_scale_cathedral).rgb, w_cath);
+	nrm = mix(nrm, texture(cathedral_normal, q * tile_scale_cathedral).rgb, w_cath);
+	rgh = mix(rgh, texture(cathedral_roughness, q * tile_scale_cathedral).r, w_cath);
+
+	float w_plaza = 1.0 - smoothstep(plaza_radius - 5.0, plaza_radius + 3.0, r);
+	alb = mix(alb, texture(plaza_albedo, q * tile_scale_plaza).rgb, w_plaza);
+	nrm = mix(nrm, texture(plaza_normal, q * tile_scale_plaza).rgb, w_plaza);
+	rgh = mix(rgh, texture(plaza_roughness, q * tile_scale_plaza).r, w_plaza);
+
+	float w_out = smoothstep(outskirts_begin, outskirts_end, r);
+	alb = mix(alb, texture(outskirts_albedo, q * tile_scale_outskirts).rgb, w_out);
+	nrm = mix(nrm, texture(outskirts_normal, q * tile_scale_outskirts).rgb, w_out);
+	rgh = mix(rgh, texture(outskirts_roughness, q * tile_scale_outskirts).r, w_out);
+
+	// Boulevard promenades: flagstone pedestrian bands flanking the roadway.
+	float dmin = min(abs(p.x), abs(p.y));
+	float prom = smoothstep(9.0, 10.6, dmin) * (1.0 - smoothstep(13.2, 14.8, dmin)) * (1.0 - w_out);
+	alb = mix(alb, texture(plaza_albedo, q * tile_scale_plaza * 1.25).rgb * 1.05, prom * 0.72);
+	rgh = mix(rgh, 0.82, prom * 0.5);
+	float curb = 1.0 - smoothstep(0.0, 0.35, abs(dmin - 9.4));
+	alb *= 1.0 - curb * 0.35;
+
+	// Carved concentric rings in the esplanade mosaic.
 	float ring = 0.0;
-	ring += 1.0 - smoothstep(0.10, 0.42, abs(r - 8.0));
-	ring += 1.0 - smoothstep(0.12, 0.46, abs(r - 17.0));
-	ring += 1.0 - smoothstep(0.14, 0.50, abs(r - 25.0));
-	cobble *= 1.0 - clamp(ring, 0.0, 1.0) * 0.17;
+	ring += 1.0 - smoothstep(0.10, 0.40, abs(r - 8.0));
+	ring += 1.0 - smoothstep(0.12, 0.44, abs(r - 17.0));
+	ring += 1.0 - smoothstep(0.14, 0.48, abs(r - 25.0));
+	alb *= 1.0 - clamp(ring, 0.0, 1.0) * 0.22;
 
-	// Rich grounded color.
-	float luma = dot(cobble, vec3(0.2126, 0.7152, 0.0722));
-	cobble = mix(vec3(luma), cobble, color_saturation);
-	cobble *= albedo_richness;
+	// Grounded weathering: dust in the grout, moss at the plaza edge.
+	float dust = noise2(p * 0.11 + 3.0);
+	alb *= 0.92 + dust * 0.12;
+	float damp = smoothstep(0.62, 0.82, noise2(p * 0.04 + 31.0));
+	rgh = mix(rgh, 0.25, damp * 0.55);
 
-	// Settled warm earth/sand dust in crevices and plaza edges.
-	float earth = smoothstep(0.52, 0.86, noise2(p * 0.07 + 17.0)) * (0.35 + 0.65 * plaza);
-	cobble = mix(cobble, vec3(0.46, 0.40, 0.32), earth * 0.26);
-	float dust = noise2(p * 0.13 + 3.0);
-	cobble *= 0.94 + dust * 0.10;
-
-	// Worn crowns sheen vs dusty mortar.
-	float worn = smoothstep(0.45, 0.85, rough_tex);
-	float rough = mix(0.30, 0.88, worn);
-	float damp = smoothstep(0.58, 0.80, noise2(p * 0.043 + 31.0));
-	cobble *= 1.0 - damp * 0.10;
-	rough = mix(rough, 0.24, damp * 0.65);
-
-	ALBEDO = cobble;
-	NORMAL_MAP = n;
-	NORMAL_MAP_DEPTH = 1.35;
-	ROUGHNESS = clamp(rough, 0.24, 0.92);
-	AO = ao;
+	ALBEDO = min(alb * ground_gain, vec3(albedo_ceiling));
+	NORMAL_MAP = nrm;
+	NORMAL_MAP_DEPTH = 1.25;
+	ROUGHNESS = clamp(rgh, 0.68, 0.92) * (1.0 - damp * 0.6) + 0.25 * damp * 0.6;
 	METALLIC = 0.0;
 }

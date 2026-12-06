@@ -1,0 +1,38 @@
+{
+  "generated": "2026-12-07",
+  "policy": "Every acquisition attempt is logged. Nothing is claimed as downloaded unless the bytes were actually obtained.",
+  "targets": {
+    "dante_dmc5": {
+      "search_results": [
+        {"name": "Devil May Cry 5 Dante V1", "author": "Tremolo_1404_", "source": "Sketchfab", "license": "CC Attribution", "downloadable": true, "viewer": "https://sketchfab.com/3d-models/none-36014a44966d4e8b839606c9186a7a13"},
+        {"name": "Dante devil mat cry 5_Lowpoly", "author": "hroloumi", "source": "Sketchfab", "license": "CC Attribution", "downloadable": true, "viewer": "https://sketchfab.com/3d-models/none-aa0cf05b129d422ba31fbca04e015b7f"},
+        {"name": "Devil Sword Dante", "author": "paritcilung.design", "source": "Sketchfab", "license": "CC Attribution", "downloadable": true, "viewer": "https://sketchfab.com/3d-models/none-b03653f892d3423dbafabdb8512b0aed"},
+        {"name": "dante DMC5", "author": "photon (that one larry)", "source": "Sketchfab search", "license": "CC Attribution", "downloadable": true, "viewer": "https://sketchfab.com/3d-models/dante-dmc5-40a083ad66594733a969f614de101b4d"}
+      ],
+      "download_status": "BLOCKED",
+      "reason": "Sketchfab model downloads require an authenticated OAuth token (HTTP 401/403 anonymously). No Sketchfab credentials exist in this environment.",
+      "fallback_used": "Hand-built, fully rigged Dante model (assets/models/characters/dante_hunter.glb) - sculpted mesh with 32-bone DanteRig, 13 animations, weighted and verified. Not a downloaded asset."
+    },
+    "empusa": {
+      "search_results": [],
+      "download_status": "NOT_FOUND",
+      "reason": "Sketchfab API returned 0 downloadable results for 'empusa devil may cry'.",
+      "fallback_used": "Procedurally sculpted, rigged and animated DMC-style insectoid scythe demon (assets/models/characters/demon_empusa.glb)."
+    },
+    "hell_caina": {
+      "search_results": [],
+      "download_status": "NOT_FOUND",
+      "reason": "Sketchfab API returned 0 downloadable results for 'hell caina'.",
+      "fallback_used": "Procedurally sculpted, rigged and animated DMC-style hooded reaper (assets/models/characters/gothic_demon.glb)."
+    },
+    "proto_angelo": {
+      "search_results": [],
+      "download_status": "NOT_FOUND",
+      "reason": "Sketchfab API returned 0 downloadable results for 'proto angelo'.",
+      "fallback_used": "Procedurally sculpted, rigged and animated DMC-style heavy armored demon knight (assets/models/characters/demon_proto_angelo.glb)."
+    }
+  },
+  "drop_in": {
+    "note": "If you own licensed DMC5 files, drop them into assets/models/drop_in/<slot>/ and run scripts/tools/auto_swap_dropin_models.gd."
+  }
+}

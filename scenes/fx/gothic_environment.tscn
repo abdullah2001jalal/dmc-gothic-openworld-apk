@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fet08"]
-sky_top_color = Color(0.16, 0.3, 0.54, 1)
-sky_horizon_color = Color(0.62, 0.6, 0.56, 1)
-sky_energy_multiplier = 0.85
+sky_top_color = Color(0.13, 0.25, 0.46, 1)
+sky_horizon_color = Color(0.42, 0.41, 0.38, 1)
+sky_energy_multiplier = 0.38
 ground_bottom_color = Color(0.14, 0.13, 0.12, 1)
 ground_horizon_color = Color(0.45, 0.43, 0.4, 1)
 sun_angle_max = 18.0
@@ -18,10 +18,10 @@ sky = SubResource("Sky_hw0il")
 ambient_light_source = 2
 ambient_light_color = Color(0.44, 0.48, 0.58, 1)
 ambient_light_sky_contribution = 0.35
-ambient_light_energy = 0.42
+ambient_light_energy = 0.62
 reflected_light_source = 2
 tonemap_mode = 3
-tonemap_exposure = 0.92
+tonemap_exposure = 0.95
 tonemap_white = 1.35
 ssao_enabled = true
 ssao_radius = 1.35
@@ -35,27 +35,27 @@ glow_blend_mode = 2
 glow_hdr_threshold = 1.65
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.62, 0.59, 0.54, 1)
-fog_light_energy = 0.72
+fog_light_color = Color(0.4, 0.38, 0.35, 1)
+fog_light_energy = 0.4
 fog_density = 0.32
 fog_aerial_perspective = 0.2
 fog_sky_affect = 0.3
-fog_depth_begin = 48.0
-fog_depth_end = 230.0
+fog_depth_begin = 80.0
+fog_depth_end = 300.0
 adjustment_enabled = true
 adjustment_brightness = 0.98
 adjustment_contrast = 1.11
 adjustment_saturation = 1.22
 
-[node name="GothicEnvironment" type="Node3D" unique_id=304536944]
+[node name="GothicEnvironment" type="Node3D" unique_id=284895481]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=655646521]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=678620018]
 environment = SubResource("Environment_8wetj")
 
-[node name="GoldenSun" type="DirectionalLight3D" parent="." unique_id=1352077198]
+[node name="GoldenSun" type="DirectionalLight3D" parent="." unique_id=408591074]
 transform = Transform3D(0.7431448, -0.34462774, 0.5735569, 0, 0.8571673, 0.5150381, -0.6691306, -0.38274786, 0.6369994, 0, 0, 0)
 light_color = Color(1, 0.9, 0.76, 1)
-light_energy = 1.55
+light_energy = 1.75
 shadow_enabled = true
 shadow_bias = 0.025
 shadow_normal_bias = 1.15

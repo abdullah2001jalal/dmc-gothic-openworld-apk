@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/demon_enemy_ai.gd" id="1_dntbb"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/demon_proto_angelo.glb" id="2_qjxyy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kjrpd"]
+radius = 0.55
+height = 2.35
+
+[node name="enemy_proto_angelo" type="CharacterBody3D" unique_id=1128328085]
+script = ExtResource("1_dntbb")
+enemy_kind = "proto_angelo"
+aggro_range = 14.0
+attack_range = 3.8
+walk_speed = 1.428
+run_speed = 3.4
+attack_damage = 20.0
+attack_cooldown = 2.2
+max_hp = 260.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=955057917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
+shape = SubResource("CapsuleShape3D_kjrpd")
+
+[node name="DemonModel" type="Node3D" parent="." unique_id=1794460238 instance=ExtResource("2_qjxyy")]

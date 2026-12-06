@@ -13,27 +13,27 @@ func _init() -> void:
 
 	var sky := Sky.new()
 	var sm := ProceduralSkyMaterial.new()
-	sm.sky_top_color = Color(0.16, 0.30, 0.54)
-	sm.sky_horizon_color = Color(0.62, 0.60, 0.56)
+	sm.sky_top_color = Color(0.13, 0.25, 0.46)
+	sm.sky_horizon_color = Color(0.42, 0.41, 0.38)
 	sm.sky_curve = 0.15
 	sm.ground_bottom_color = Color(0.14, 0.13, 0.12)
 	sm.ground_horizon_color = Color(0.45, 0.43, 0.40)
 	sm.sun_angle_max = 18.0
 	sm.sun_curve = 0.14
-	sm.sky_energy_multiplier = 0.85
+	sm.sky_energy_multiplier = 0.38
 	sky.sky_material = sm
 	env.sky = sky
 
 	# Balanced shadow fill: cool European sky bounce, low energy.
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.44, 0.48, 0.58)
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = 0.62
 	env.ambient_light_sky_contribution = 0.35
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 
 	# Cinematic tonemapping + rich grade.
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 0.92
+	env.tonemap_exposure = 0.95
 	# White point 6.0 crushes the whole image under ACES; 1.35 keeps smooth
 	# highlight roll-off without darkening midtones (verified by pixel metrics).
 	env.tonemap_white = 1.35
@@ -59,10 +59,10 @@ func _init() -> void:
 	# Warm dusty aerial perspective - foreground stays sharp.
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_light_color = Color(0.62, 0.59, 0.54)
-	env.fog_light_energy = 0.72
-	env.fog_depth_begin = 48.0
-	env.fog_depth_end = 230.0
+	env.fog_light_color = Color(0.40, 0.38, 0.35)
+	env.fog_light_energy = 0.40
+	env.fog_depth_begin = 80.0
+	env.fog_depth_end = 300.0
 	env.fog_density = 0.32
 	env.fog_aerial_perspective = 0.20
 	env.fog_sky_affect = 0.30
@@ -74,7 +74,7 @@ func _init() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.name = "GoldenSun"
 	sun.light_color = Color(1.0, 0.90, 0.76)
-	sun.light_energy = 1.55
+	sun.light_energy = 1.75
 	sun.rotation_degrees = Vector3(-31.0, 42.0, 0.0)
 	sun.shadow_enabled = true
 	sun.shadow_opacity = 0.88

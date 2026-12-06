@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/demon_enemy_ai.gd" id="1_f2sqe"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/demon_empusa.glb" id="2_t65mx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_thbxq"]
+radius = 0.38
+height = 1.85
+
+[node name="enemy_empusa" type="CharacterBody3D" unique_id=1053120704]
+script = ExtResource("1_f2sqe")
+enemy_kind = "empusa"
+aggro_range = 18.0
+attack_range = 2.6
+walk_speed = 2.604
+run_speed = 6.2
+attack_damage = 8.0
+attack_cooldown = 1.2
+max_hp = 70.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1157103898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("CapsuleShape3D_thbxq")
+
+[node name="DemonModel" type="Node3D" parent="." unique_id=1069618877 instance=ExtResource("2_t65mx")]

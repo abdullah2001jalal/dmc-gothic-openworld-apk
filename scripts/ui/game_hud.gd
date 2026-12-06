@@ -21,6 +21,11 @@ var _controls_timer := 6.0
 var _last_rank := ""
 var _touch_move := Vector2.ZERO
 var _pause_btn: Button
+var _compass_labels: Dictionary = {}
+var _coords_label: Label
+var _blips: Array = []
+const COMPASS_DIRS := {"N": 0.0, "NE": PI * 0.25, "E": PI * 0.5, "SE": PI * 0.75,
+	"S": PI, "SW": PI * 1.25, "W": PI * 1.5, "NW": PI * 1.75}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -145,8 +150,96 @@ func _build() -> void:
 	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	reticle.add_child(dot)
 
+	_build_compass(root)
 	_build_pause(root)
 	_build_touch(root)
+
+func _build_compass(root: Control) -> void:
+	var strip := Control.new()
+	strip.name = "CompassStrip"
+	strip.anchor_left = 0.5
+	strip.anchor_right = 0.5
+	strip.offset_left = -230
+	strip.offset_right = 230
+	strip.offset_top = 12
+	strip.offset_bottom = 46
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(strip)
+	var line := ColorRect.new()
+	line.position = Vector2(0, 34)
+	line.size = Vector2(460, 1)
+	line.color = Color(1, 1, 1, 0.25)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.add_child(line)
+	for k in COMPASS_DIRS.keys():
+		var l := _mk_label(k, 16 if k.length() == 1 else 12, Color(1.0, 0.92, 0.72) if k == "N" else Color(1, 1, 1, 0.85))
+		l.size = Vector2(40, 20)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		strip.add_child(l)
+		_compass_labels[k] = l
+	_coords_label = _mk_label("0, 0  ·  Grand Esplanade", 15, Color(1, 0.95, 0.85, 0.9))
+	_coords_label.anchor_left = 0.5
+	_coords_label.anchor_right = 0.5
+	_coords_label.offset_left = -230
+	_coords_label.offset_right = 230
+	_coords_label.offset_top = 46
+	_coords_label.offset_bottom = 68
+	_coords_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(_coords_label)
+	for i in range(14):
+		var b := ColorRect.new()
+		b.size = Vector2(7, 7)
+		b.color = Color(1, 0.25, 0.2, 0.95)
+		b.visible = false
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		strip.add_child(b)
+		_blips.append(b)
+
+func _district(pos: Vector3) -> String:
+	if Vector2(pos.x, pos.z).length() < 65.0:
+		return "Grand Esplanade"
+	if pos.z < -140.0:
+		return "Cathedral Overlook"
+	if Vector2(pos.x, pos.z).length() > 150.0:
+		return "Open Outskirts"
+	return "Gothic Quarter"
+
+func _update_compass() -> void:
+	if player == null or _coords_label == null:
+		return
+	var pos: Vector3 = player.global_position
+	_coords_label.text = "%d, %d  ·  %s" % [int(pos.x), int(pos.z), _district(pos)]
+	var pivot := player.get_node_or_null("CameraPivot") as Node3D
+	var cam_yaw := pivot.rotation.y if pivot != null else 0.0
+	var px_per_rad := 146.0
+	for k in _compass_labels.keys():
+		var l: Label = _compass_labels[k]
+		var delta := wrapf(float(COMPASS_DIRS[k]) + cam_yaw, -PI, PI)
+		l.visible = absf(delta) < PI * 0.72
+		l.position.x = 230.0 + delta * px_per_rad - 20.0
+	var enemies := get_tree().get_nodes_in_group("enemies")
+	var bi := 0
+	for e in enemies:
+		if bi >= _blips.size():
+			break
+		if not is_instance_valid(e) or bool(e.get("is_dead")):
+			continue
+		var ep: Vector3 = (e as Node3D).global_position
+		var d := ep - pos
+		var dist := Vector2(d.x, d.z).length()
+		if dist > 85.0:
+			continue
+		var bearing := atan2(d.x, -d.z)
+		var delta2 := wrapf(bearing + cam_yaw, -PI, PI)
+		if absf(delta2) > PI * 0.72:
+			continue
+		var b: ColorRect = _blips[bi]
+		b.visible = true
+		b.position = Vector2(230.0 + delta2 * px_per_rad - 3.0, 30.0)
+		b.color = Color(1, 0.25, 0.2, 0.95) if dist < 45.0 else Color(1, 0.55, 0.2, 0.75)
+		bi += 1
+	for j in range(bi, _blips.size()):
+		(_blips[j] as ColorRect).visible = false
 
 func _build_pause(root: Control) -> void:
 	pause_overlay = Control.new()
@@ -273,6 +366,7 @@ func _process(delta: float) -> void:
 		_on_style(str(player.get("style_rank")), float(player.get("style_score")))
 		_on_health(player.get("hp"), player.get("max_hp"))
 	_update_reticle()
+	_update_compass()
 	if _controls_timer > 0.0:
 		_controls_timer -= delta
 		controls_label.modulate.a = clampf(_controls_timer / 2.0, 0.0, 1.0)

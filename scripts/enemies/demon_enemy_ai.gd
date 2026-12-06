@@ -4,14 +4,18 @@ extends CharacterBody3D
 enum State { PATROL, CHASE, ATTACK, HITSTUN, DEATH }
 
 const GRAVITY := 22.0
-const AGGRO_RANGE := 16.0
-const ATTACK_RANGE := 3.2
-const WALK_SPEED := 2.0
-const RUN_SPEED := 4.8
+
+@export var enemy_kind := "hell_caina"
+@export var aggro_range := 16.0
+@export var attack_range := 3.2
+@export var walk_speed := 2.0
+@export var run_speed := 4.8
+@export var attack_damage := 12.0
+@export var attack_cooldown := 1.6
+@export var max_hp := 120.0
 
 var state: State = State.PATROL
 var hp := 120.0
-var max_hp := 120.0
 var is_dead := false
 var home := Vector3.ZERO
 var player: Node3D = null
@@ -30,6 +34,7 @@ func _ready() -> void:
 	collision_mask = 1 | 2
 	floor_max_angle = deg_to_rad(50.0)
 	floor_snap_length = 0.45
+	hp = max_hp
 	home = global_position
 	patrol_target = home
 	anim = _find_anim(self)
@@ -93,19 +98,19 @@ func _physics_process(delta: float) -> void:
 				var a := randf() * TAU
 				patrol_target = home + Vector3(cos(a), 0.0, sin(a)) * randf_range(1.5, 5.0)
 				patrol_wait = randf_range(2.5, 5.0)
-			_move_toward(patrol_target, WALK_SPEED, delta)
-			if dist < AGGRO_RANGE:
+			_move_toward(patrol_target, walk_speed, delta)
+			if dist < aggro_range:
 				state = State.CHASE
 				state_time = 0.0
 				_play("Run", 0.15)
 		State.CHASE:
-			if dist > AGGRO_RANGE * 1.4:
+			if dist > aggro_range * 1.4:
 				state = State.PATROL
 				_play("Walk", 0.2)
 			else:
-				_move_toward(player.global_position, RUN_SPEED, delta)
+				_move_toward(player.global_position, run_speed, delta)
 				_face(to, delta)
-				if dist < ATTACK_RANGE and attack_cd <= 0.0:
+				if dist < attack_range and attack_cd <= 0.0:
 					_start_attack()
 		State.ATTACK:
 			velocity.x = lerpf(velocity.x, 0.0, clampf(8.0 * delta, 0.0, 1.0))
@@ -113,12 +118,12 @@ func _physics_process(delta: float) -> void:
 			_face(to, delta * 0.4)
 			if not strike_done and state_time >= 0.42:
 				strike_done = true
-				if dist < ATTACK_RANGE + 0.6 and player != null and player.has_method("take_damage"):
-					player.call("take_damage", 12.0, to.normalized() * 5.0 + Vector3.UP * 1.5)
+				if dist < attack_range + 0.6 and player != null and player.has_method("take_damage"):
+					player.call("take_damage", attack_damage, to.normalized() * 5.0 + Vector3.UP * 1.5)
 			if state_time >= 1.05:
 				state = State.CHASE
 				state_time = 0.0
-				attack_cd = 1.6
+				attack_cd = attack_cooldown
 				_play("Run", 0.15)
 		State.HITSTUN:
 			velocity.x = lerpf(velocity.x, 0.0, clampf(6.0 * delta, 0.0, 1.0))
@@ -164,7 +169,7 @@ func _start_attack() -> void:
 	state_time = 0.0
 	strike_done = false
 	_play("Attack", 0.08)
-	attack_cd = 1.8
+	attack_cd = attack_cooldown
 
 func take_damage(amount: float, knockback: Vector3) -> bool:
 	if is_dead:

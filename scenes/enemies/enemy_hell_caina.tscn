@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/demon_enemy_ai.gd" id="1_impgp"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/gothic_demon.glb" id="2_ivlec"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uugmy"]
+radius = 0.45
+height = 2.05
+
+[node name="enemy_hell_caina" type="CharacterBody3D" unique_id=821807120]
+script = ExtResource("1_impgp")
+walk_speed = 2.016
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1822727445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("CapsuleShape3D_uugmy")
+
+[node name="DemonModel" type="Node3D" parent="." unique_id=932963315 instance=ExtResource("2_ivlec")]
