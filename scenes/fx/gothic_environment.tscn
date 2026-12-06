@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fet08"]
+sky_top_color = Color(0.16, 0.3, 0.54, 1)
+sky_horizon_color = Color(0.62, 0.6, 0.56, 1)
+sky_energy_multiplier = 0.85
+ground_bottom_color = Color(0.14, 0.13, 0.12, 1)
+ground_horizon_color = Color(0.45, 0.43, 0.4, 1)
+sun_angle_max = 18.0
+sun_curve = 0.14
+
+[sub_resource type="Sky" id="Sky_hw0il"]
+sky_material = SubResource("ProceduralSkyMaterial_fet08")
+
+[sub_resource type="Environment" id="Environment_8wetj"]
+background_mode = 2
+sky = SubResource("Sky_hw0il")
+ambient_light_source = 2
+ambient_light_color = Color(0.44, 0.48, 0.58, 1)
+ambient_light_sky_contribution = 0.35
+ambient_light_energy = 0.42
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 0.92
+tonemap_white = 1.35
+ssao_enabled = true
+ssao_radius = 1.35
+ssao_intensity = 1.85
+ssao_power = 1.6
+glow_enabled = true
+glow_intensity = 0.12
+glow_strength = 0.45
+glow_bloom = 0.05
+glow_blend_mode = 2
+glow_hdr_threshold = 1.65
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.62, 0.59, 0.54, 1)
+fog_light_energy = 0.72
+fog_density = 0.32
+fog_aerial_perspective = 0.2
+fog_sky_affect = 0.3
+fog_depth_begin = 48.0
+fog_depth_end = 230.0
+adjustment_enabled = true
+adjustment_brightness = 0.98
+adjustment_contrast = 1.11
+adjustment_saturation = 1.22
+
+[node name="GothicEnvironment" type="Node3D" unique_id=304536944]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=655646521]
+environment = SubResource("Environment_8wetj")
+
+[node name="GoldenSun" type="DirectionalLight3D" parent="." unique_id=1352077198]
+transform = Transform3D(0.7431448, -0.34462774, 0.5735569, 0, 0.8571673, 0.5150381, -0.6691306, -0.38274786, 0.6369994, 0, 0, 0)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 1.55
+shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 1.15
+shadow_opacity = 0.88
+shadow_blur = 1.4
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 190.0

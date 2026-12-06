@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/world_dust_follow.gd" id="1_jvhys"]
+[ext_resource type="Texture2D" path="res://assets/textures/aaa/fx_dust_soft.png" id="2_gcatb"]
+[ext_resource type="Texture2D" path="res://assets/textures/aaa/fx_dust_wisp.png" id="3_cbh7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5dx63"]
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_gcatb")
+billboard_mode = 1
+proximity_fade_enabled = true
+proximity_fade_distance = 1.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_j558m"]
+material = SubResource("StandardMaterial3D_5dx63")
+
+[sub_resource type="Gradient" id="Gradient_gtspc"]
+offsets = PackedFloat32Array(0, 0.18, 0.5, 0.82, 1)
+colors = PackedColorArray(0.92, 0.84, 0.68, 0, 0.92, 0.84, 0.68, 0.192, 0.92, 0.84, 0.68, 0.32, 0.92, 0.84, 0.68, 0.192, 0.92, 0.84, 0.68, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ar6el"]
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_cbh7s")
+billboard_mode = 1
+proximity_fade_enabled = true
+proximity_fade_distance = 2.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_iwfhv"]
+material = SubResource("StandardMaterial3D_ar6el")
+
+[sub_resource type="Gradient" id="Gradient_f2cb0"]
+offsets = PackedFloat32Array(0, 0.18, 0.5, 0.82, 1)
+colors = PackedColorArray(0.76, 0.7, 0.6, 0, 0.76, 0.7, 0.6, 0.066, 0.76, 0.7, 0.6, 0.11, 0.76, 0.7, 0.6, 0.066, 0.76, 0.7, 0.6, 0)
+
+[node name="WorldDustSystem" type="Node3D" unique_id=1528973140]
+script = ExtResource("1_jvhys")
+
+[node name="SunlitDustMotes" type="CPUParticles3D" parent="." unique_id=1654835201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+amount = 180
+lifetime = 6.5
+preprocess = 4.0
+visibility_aabb = AABB(-45, -8, -45, 90, 24, 90)
+mesh = SubResource("QuadMesh_j558m")
+emission_shape = 3
+emission_box_extents = Vector3(28, 8, 28)
+direction = Vector3(1, 0.12, 0.35)
+spread = 35.0
+gravity = Vector3(0, -0.02, 0)
+initial_velocity_min = 0.25
+initial_velocity_max = 0.65
+scale_amount_min = 0.04
+scale_amount_max = 0.11
+color_ramp = SubResource("Gradient_gtspc")
+
+[node name="GroundDustWisps" type="CPUParticles3D" parent="." unique_id=1709992509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+amount = 48
+lifetime = 7.0
+preprocess = 4.0
+visibility_aabb = AABB(-55, -3, -55, 110, 14, 110)
+mesh = SubResource("QuadMesh_iwfhv")
+emission_shape = 3
+emission_box_extents = Vector3(38, 0.6, 38)
+direction = Vector3(1, 0.04, 0.25)
+spread = 18.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.9
+initial_velocity_max = 1.8
+scale_amount_min = 2.4
+scale_amount_max = 4.8
+color_ramp = SubResource("Gradient_f2cb0")

@@ -1,0 +1,72 @@
+[
+  {
+    "set": "cobble_street",
+    "source": "cobblestone_floor_08",
+    "sizes": {
+      "albedo": 8172621,
+      "normal": 8640335,
+      "roughness": 3696236,
+      "ao": 2504704
+    }
+  },
+  {
+    "set": "plaza_flagstone",
+    "source": "stone_tiles_02",
+    "sizes": {
+      "albedo": 8418380,
+      "normal": 6737476,
+      "roughness": 3136583,
+      "ao": 2876564
+    }
+  },
+  {
+    "set": "wall_stucco_limestone",
+    "source": "plastered_wall",
+    "sizes": {
+      "albedo": 5970514,
+      "normal": 8217870,
+      "roughness": 2050605,
+      "ao": 3455274
+    }
+  },
+  {
+    "set": "carved_stone_trim",
+    "source": "sandstone_blocks_05",
+    "sizes": {
+      "albedo": 8336965,
+      "normal": 8736214,
+      "roughness": 2107413,
+      "ao": 3744800
+    }
+  },
+  {
+    "set": "slate_roof",
+    "source": "roof_slates_02",
+    "sizes": {
+      "albedo": 5174226,
+      "normal": 6913883,
+      "roughness": 2468920,
+      "ao": 3649251
+    }
+  },
+  {
+    "set": "dark_timber",
+    "source": "dark_wooden_planks",
+    "sizes": {
+      "albedo": 6707704,
+      "normal": 6096922,
+      "roughness": 3557289,
+      "ao": 1734069
+    }
+  },
+  {
+    "set": "wrought_iron",
+    "source": "metal_plate_02",
+    "sizes": {
+      "albedo": 6591228,
+      "normal": 1165368,
+      "roughness": 5527187,
+      "ao": 1099411
+    }
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "blender": {
+        "type": "local",
+        "command": [
+          "C:\\Users\\abdullah\\.local\\bin\\uvx.exe",
+          "mcp-for-blender"
+        ],
+        "enabled": true,
+        "environment": {
+          "BLENDER_HOST": "localhost",
+          "BLENDER_PORT": "9876"
+        }
+      },
+      "godot": {
+        "type": "local",
+        "command": [
+          "C:\\Program Files\\nodejs\\npx.cmd",
+          "-y",
+          "@coding-solo/godot-mcp@0.1.1"
+        ],
+        "enabled": true,
+        "environment": {
+          "GODOT_PATH": "C:\\Users\\abdullah\\AppData\\Local\\Microsoft\\WinGet\\Packages\\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\\godot_console.exe"
+        }
+      },
+      "context7": {
+        "type": "local",
+        "command": [
+          "C:\\Program Files\\nodejs\\npx.cmd",
+          "-y",
+          "@upstash/context7-mcp@latest"
+        ],
+        "enabled": true
+      },
+      "sequential-thinking": {
+        "type": "local",
+        "command": [
+          "C:\\Program Files\\nodejs\\npx.cmd",
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking"
+        ],
+        "enabled": true
+      }
+    }
+  }
+}

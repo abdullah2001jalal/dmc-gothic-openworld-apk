@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/demon_enemy_ai.gd" id="1_r2875"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/gothic_demon.glb" id="2_qsrk4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n14en"]
+radius = 0.45
+height = 2.05
+
+[node name="GothicDemonEnemy" type="CharacterBody3D" unique_id=2072965328]
+script = ExtResource("1_r2875")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1233685704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("CapsuleShape3D_n14en")
+
+[node name="DemonModel" type="Node3D" parent="." unique_id=932963315 instance=ExtResource("2_qsrk4")]

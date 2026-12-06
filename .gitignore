@@ -1,0 +1,16 @@
+.godot/
+build/
+exports/
+.import/
+*.blend1
+*.tmp
+*.log
+
+!assets/models/
+!assets/models/**
+!scenes/
+!scripts/
+!materials/
+!export_presets.cfg
+!.github/
+!project.godot

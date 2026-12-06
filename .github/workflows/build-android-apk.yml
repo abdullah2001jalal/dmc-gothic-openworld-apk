@@ -1,0 +1,81 @@
+name: Build Android APK (Godot 4.7.2)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Verify Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME" || (echo "ANDROID_HOME missing" && exit 1)
+          if ! command -v apksigner >/dev/null 2>&1; then
+            yes | sdkmanager --licenses >/dev/null 2>&1 || true
+            sdkmanager "build-tools;34.0.0" "platforms;android-34" >/dev/null 2>&1 || true
+          fi
+          find "$ANDROID_HOME/build-tools" -name apksigner | head -n 1
+
+      - name: Cache Godot 4.7.2
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-4.7.2-stable-linux
+
+      - name: Download Godot and Export Templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          cd ~/godot
+          curl -L -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          curl -L -o templates.tpz https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+          unzip -o godot.zip
+          chmod +x Godot_v4.7.2-stable_linux.x86_64
+
+      - name: Install Export Templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.7.2.stable
+          cd ~/.local/share/godot/export_templates/4.7.2.stable
+          unzip -o ~/godot/templates.tpz
+          cp templates/* . 2>/dev/null || true
+
+      - name: Create Debug Keystore and Editor Settings
+        run: |
+          mkdir -p ~/.android ~/.config/godot
+          keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          printf '[export]\n\nandroid_sdk_path="%s"\ndebug_keystore="%s/.android/debug.keystore"\ndebug_keystore_user="androiddebugkey"\ndebug_keystore_pass="android"\njava_sdk_path="%s"\n' "$ANDROID_HOME" "$HOME" "$JAVA_HOME" > ~/.config/godot/editor_settings-4.tres
+          cat ~/.config/godot/editor_settings-4.tres
+
+      - name: Import Project
+        run: |
+          mkdir -p build
+          ~/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --verbose --path . --import
+
+      - name: Export Android APK
+        run: |
+          ~/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --verbose --path . --export-debug "Android" build/DMC_Gothic_OpenWorld.apk
+
+      - name: Verify APK
+        run: ls -lh build/DMC_Gothic_OpenWorld.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DMC_Gothic_OpenWorld-APK
+          path: build/DMC_Gothic_OpenWorld.apk
+          retention-days: 30
