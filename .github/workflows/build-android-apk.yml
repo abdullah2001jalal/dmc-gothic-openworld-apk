@@ -75,10 +75,10 @@ jobs:
       - name: Import Project (CRITICAL - populates .godot/imported)
         run: |
           mkdir -p build
-          # Force a complete reimport: a fresh checkout has no .godot cache, and
-          # committed .import files can make the editor skip missing destinations.
+          # Keep the committed .import files: the exporter imports on demand from
+          # them. Deleting them makes the exporter pack raw .glb/.png sources,
+          # which the exported game cannot load (the floating-cubes bug).
           rm -rf .godot
-          find . -name '*.import' -delete
           ~/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --import || true
           echo "=== imported asset count after --import ==="
           find .godot/imported -type f | wc -l
