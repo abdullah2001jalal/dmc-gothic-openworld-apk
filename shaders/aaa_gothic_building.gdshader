@@ -5,7 +5,9 @@ uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D roughness_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D ao_tex : filter_linear_mipmap, repeat_enable;
-instance uniform vec3 building_tint : source_color = vec3(1.0);
+// Plain uniform: per-instance uniforms are NOT supported by gl_compatibility
+// (an unsupported instance uniform made the whole shader fail on Android).
+uniform vec3 building_tint : source_color = vec3(1.0);
 uniform float uv_scale = 0.40;
 uniform float tint_strength = 0.16;
 uniform float albedo_richness : hint_range(0.5, 1.5) = 0.72;

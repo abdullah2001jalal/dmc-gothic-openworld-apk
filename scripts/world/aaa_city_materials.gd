@@ -64,7 +64,6 @@ func _apply(mi: MeshInstance3D) -> void:
 	var mat := _wall_mat(style)
 	if mat != null:
 		mi.material_override = mat
-		mi.set_instance_shader_parameter("building_tint", STYLES[style]["tint"])
 
 func _collect(n: Node, arr: Array) -> void:
 	if n is MeshInstance3D:
@@ -96,6 +95,7 @@ func _shader_mat(set_dir: String, set_name: String, tint: Color, uv: float) -> S
 	m.set_shader_parameter("uv_scale", uv)
 	m.set_shader_parameter("albedo_richness", 1.05)
 	m.set_shader_parameter("color_saturation", 1.08)
+	m.set_shader_parameter("building_tint", tint)
 	return m
 
 func _wall_mat(style: int) -> ShaderMaterial:

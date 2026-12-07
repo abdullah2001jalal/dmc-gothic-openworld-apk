@@ -27,13 +27,13 @@ func _init() -> void:
 	# Balanced shadow fill: cool European sky bounce, low energy.
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.44, 0.48, 0.58)
-	env.ambient_light_energy = 0.62
+	env.ambient_light_energy = 0.40
 	env.ambient_light_sky_contribution = 0.35
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 
 	# Cinematic tonemapping + rich grade.
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 0.95
+	env.tonemap_exposure = 0.80
 	# White point 6.0 crushes the whole image under ACES; 1.35 keeps smooth
 	# highlight roll-off without darkening midtones (verified by pixel metrics).
 	env.tonemap_white = 1.35

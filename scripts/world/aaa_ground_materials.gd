@@ -29,7 +29,7 @@ func _ready() -> void:
 				bound += 1
 	# Authored textures are intentionally dark stone; lift them into the
 	# calibrated daylight range (still physically plausible albedo).
-	m.set_shader_parameter("ground_gain", 2.7)
+	m.set_shader_parameter("ground_gain", 1.25)
 	m.set_shader_parameter("albedo_ceiling", 0.62)
 	mi.material_override = m
 	print("GROUND_MATERIAL_BOUND textures=", bound)

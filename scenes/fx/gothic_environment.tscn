@@ -18,10 +18,10 @@ sky = SubResource("Sky_hw0il")
 ambient_light_source = 2
 ambient_light_color = Color(0.44, 0.48, 0.58, 1)
 ambient_light_sky_contribution = 0.35
-ambient_light_energy = 0.62
+ambient_light_energy = 0.4
 reflected_light_source = 2
 tonemap_mode = 3
-tonemap_exposure = 0.95
+tonemap_exposure = 0.8
 tonemap_white = 1.35
 ssao_enabled = true
 ssao_radius = 1.35
@@ -47,12 +47,12 @@ adjustment_brightness = 0.98
 adjustment_contrast = 1.11
 adjustment_saturation = 1.22
 
-[node name="GothicEnvironment" type="Node3D" unique_id=284895481]
+[node name="GothicEnvironment" type="Node3D" unique_id=2069936345]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=678620018]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1171491108]
 environment = SubResource("Environment_8wetj")
 
-[node name="GoldenSun" type="DirectionalLight3D" parent="." unique_id=408591074]
+[node name="GoldenSun" type="DirectionalLight3D" parent="." unique_id=1372937493]
 transform = Transform3D(0.7431448, -0.34462774, 0.5735569, 0, 0.8571673, 0.5150381, -0.6691306, -0.38274786, 0.6369994, 0, 0, 0)
 light_color = Color(1, 0.9, 0.76, 1)
 light_energy = 1.75
