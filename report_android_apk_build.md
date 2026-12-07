@@ -105,7 +105,6 @@ ground mean 0.281/0.170, buildings 0.250/0.219, zero shader errors, 7/8 clearanc
 
 ## 6. Token security
 
-`ghp_…` was used **only in memory** (`$env:GH_TOKEN` / ephemeral `http.extraHeader`).
-Verified: no token in `.git/config`, no token in any file of the repository
-(scan for `ghp_` returned 0 files), no token in workflows or scripts.
+The GitHub access token was used **only in memory** (`$env:GH_TOKEN` / ephemeral `http.extraHeader`).
+Verified: no token in `.git/config`, no token in any file of the repository, no token in workflows or scripts.
 Since the token was shared in plain chat, it should be revoked and reissued on GitHub.
