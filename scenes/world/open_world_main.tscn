@@ -25,10 +25,23 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_proto_angelo.tscn" id="23_7nm2y"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="24_ffpcu"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="25_7njnr"]
+[ext_resource type="PackedScene" path="res://ui/mobile_controls.tscn" id="26_piwgj"]
+[ext_resource type="Script" path="res://ui/mobile_controls.gd" id="27_ovyqc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3hvhi"]
 render_priority = 0
 shader = ExtResource("2_piwgj")
+shader_parameter/cathedral_center = null
+shader_parameter/cathedral_radius = null
+shader_parameter/plaza_radius = null
+shader_parameter/outskirts_begin = null
+shader_parameter/outskirts_end = null
+shader_parameter/tile_scale_plaza = null
+shader_parameter/tile_scale_boulevard = null
+shader_parameter/tile_scale_cathedral = null
+shader_parameter/tile_scale_outskirts = null
+shader_parameter/albedo_ceiling = null
+shader_parameter/ground_gain = null
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_an8rp"]
 size = Vector2(600, 600)
@@ -1806,3 +1819,7 @@ max_hp = 260.0
 
 [node name="GameHUD" type="CanvasLayer" parent="." unique_id=705141774 instance=ExtResource("24_ffpcu")]
 script = ExtResource("25_7njnr")
+
+[node name="MobileControls" type="CanvasLayer" parent="." unique_id=1245629466 instance=ExtResource("26_piwgj")]
+layer = 100
+script = ExtResource("27_ovyqc")

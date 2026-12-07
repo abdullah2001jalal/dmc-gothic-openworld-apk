@@ -27,10 +27,19 @@ var _blips: Array = []
 const COMPASS_DIRS := {"N": 0.0, "NE": PI * 0.25, "E": PI * 0.5, "SE": PI * 0.75,
 	"S": PI, "SW": PI * 1.25, "W": PI * 1.5, "NW": PI * 1.75}
 
+var _menu_buttons: Array = []
+
 func _ready() -> void:
+	add_to_group("game_hud")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build()
 	_find_player()
+
+func toggle_pause() -> void:
+	if get_tree().paused:
+		_resume()
+	else:
+		_pause()
 
 func _find_player() -> void:
 	player = get_tree().get_first_node_in_group("hunter_player") as Node3D
@@ -152,7 +161,6 @@ func _build() -> void:
 
 	_build_compass(root)
 	_build_pause(root)
-	_build_touch(root)
 
 func _build_compass(root: Control) -> void:
 	var strip := Control.new()
@@ -273,6 +281,7 @@ func _build_pause(root: Control) -> void:
 		b.add_theme_font_size_override("font_size", 22)
 		b.pressed.connect(entry[1])
 		box.add_child(b)
+		_menu_buttons.append(b)
 		if entry[0] == "Resume":
 			_pause_btn = b
 
@@ -322,6 +331,14 @@ func _touch_action(action: String) -> void:
 		player.call("trigger_virtual_action", action, true)
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Touch devices do not emit mouse clicks (emulate_mouse_from_touch=false),
+	# so the pause menu buttons are hit-tested manually.
+	if pause_overlay != null and pause_overlay.visible and event is InputEventScreenTouch and event.pressed:
+		for b in _menu_buttons:
+			if (b as Control).get_global_rect().has_point(event.position):
+				(b as BaseButton).emit_signal("pressed")
+				get_viewport().set_input_as_handled()
+				return
 	if event.is_action_pressed("pause"):
 		if get_tree().paused:
 			_resume()

@@ -187,7 +187,9 @@ func _play_anim(name: String, blend: float = 0.14, lock: float = 0.0) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_LEFT and DisplayServer.get_name() != "headless":
+		# Never capture the mouse on mobile: touch events must stay visible.
+		if event.button_index == MOUSE_BUTTON_LEFT and DisplayServer.get_name() != "headless" \
+				and not OS.has_feature("mobile") and not DisplayServer.is_touchscreen_available():
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventMouseMotion and DisplayServer.get_name() != "headless":
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event.relative.length() <= 250.0:
