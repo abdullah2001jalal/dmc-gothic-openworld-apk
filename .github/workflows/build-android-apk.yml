@@ -60,7 +60,7 @@ jobs:
           mkdir -p ~/.android ~/.config/godot
           keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           cat > ~/.config/godot/editor_settings-4.tres <<EOF
-          [gd_resource format=3]
+          [gd_resource type="EditorSettings" format=3]
 
           [resource]
           export/android/android_sdk_path = "$ANDROID_HOME"
@@ -75,12 +75,17 @@ jobs:
       - name: Import Project (CRITICAL - populates .godot/imported)
         run: |
           mkdir -p build
-          ~/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --verbose --path . --import
+          # Force a complete reimport: a fresh checkout has no .godot cache, and
+          # committed .import files can make the editor skip missing destinations.
+          rm -rf .godot
+          find . -name '*.import' -delete
+          ~/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --import
           echo "=== imported asset count ==="
           find .godot/imported -type f | wc -l
           COUNT=$(find .godot/imported -type f | wc -l)
           test "$COUNT" -ge 30 || (echo "FAIL: imported assets missing ($COUNT)" && exit 1)
-          find .godot/imported -name '*.scn' | head -n 5
+          echo "imported .scn: $(find .godot/imported -name '*.scn' | wc -l)"
+          echo "imported .ctex: $(find .godot/imported -name '*.ctex' | wc -l)"
 
       - name: Export Android APK
         run: |
